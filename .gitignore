@@ -1,0 +1,14 @@
+# Simulation outputs
+**/work/
+**/*.tpr
+**/*.xtc
+**/*.trr
+**/*.edr
+**/*.cpt
+**/*.log
+**/#*
+
+# Editor and operating-system files
+*.swp
+*.swo
+.DS_Store
