@@ -8,7 +8,16 @@
 **/*.log
 **/#*
 
+#Temporal files from GROMACS
+#*#
+
 # Editor and operating-system files
 *.swp
 *.swo
 .DS_Store
+
+# Exceptions
+!benchmarks/*.csv
+!**/outputs/*.xvg
+!**/figures/*.png
+!**/figures/*.gif
