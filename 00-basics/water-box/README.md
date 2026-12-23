@@ -1,30 +1,21 @@
-# Caja de agua
+# 00 — Caja de agua pura (SPC/E)
 
-Ejemplo mínimo para crear y equilibrar una caja cúbica de agua SPC con
-GROMACS. Se necesitan `gmx`, el campo de fuerza `amber99sb-ildn` y el archivo
-de coordenadas `spc216.gro` proporcionado con GROMACS.
+## Objetivo
+Validar el pipeline EM -> NVT -> NPT, verificar propiedades físicas de referencia y medir el rendimiento (`ns/día`) en distintos servidores usando dos escalas (~4 nm y ~10 nm).
 
-Desde la raíz del repositorio, ejecute:
+## Entorno utilizado
+| Host | CPU / GPU | Motor y versión | Comando de ejecución |
+| :--- | :--- | :--- | :--- |
+| PC escritorio | *(--)* | GROMACS *(ver.)* | `...` |
+| cluster-cpu | *64 nodes / --* | GROMACS *2023.2-spack* | `...` |
+| cluster-gpu | *19 nodes / 2 per node* | GROMACS *(ver.)* | `...` |
 
-```bash
-bash 00-basics/water-box/scripts/prepare.sh
-```
+## Reproducción rápida
+1. Generar sistema: `bash scripts/prepare.sh 4` (o `10` para 100k átomos)
+2. Correr EM -> NVT -> NPT y registrar `ns/día` en `../../benchmarks/results.csv`
 
-El script solvata una caja de 3 nm, minimiza su energía y ejecuta etapas NVT y
-NPT. Los archivos de entrada originales permanecen intactos; los resultados
-se guardan en `work/` junto a este README. Para cambiar la ubicación de salida,
-pase una ruta al script:
+## Métricas de validación (300 K, 1 bar)
+- Densidad (`gmx energy`)
+- RDF oxígeno–oxígeno (`gmx rdf`)
+- Coeficiente de difusión (`gmx msd`)
 
-```bash
-bash 00-basics/water-box/scripts/prepare.sh /ruta/al/directorio-de-trabajo
-```
-
-Para medir el tiempo de ejecución de una etapa NVT ya preparada y añadir la
-medición al CSV compartido:
-
-```bash
-bash 00-basics/water-box/scripts/run_bench.sh
-```
-
-El benchmark acepta opcionalmente el número de pasos (por defecto, 5000) y
-añade una fila a `benchmarks/results.csv`.
